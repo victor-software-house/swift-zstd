@@ -2,7 +2,7 @@
 
 [zstd](https://github.com/facebook/zstd) as a Swift package.
 
-The repository holds no zstd source.
+The repository contains no zstd source.
 `zstd/` is a git submodule pinned to an upstream release tag,
 and the `zstd` library target compiles that release's `lib/common`, `lib/compress` and `lib/decompress` sources.
 The dictionary builder, the legacy formats and the deprecated API are left out.

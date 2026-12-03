@@ -16,6 +16,7 @@ shebang="^#!${ws}*(/usr/bin/env${ws}+(-S${ws}+)?|/(usr/)?(local/)?bin/)(ba)?sh($
 generated_globs=(
   '.build/*'
   'CHANGELOG.md'
+  'zstd/*'
 )
 # Reads names that each end in a zero byte, and prints the shell scripts.
 # Only the first 128 characters of a file with another extension are read.
@@ -59,7 +60,8 @@ else
   trap 'rm -f "$list"' EXIT
   git ls-files -z -- \
     ':(exclude,glob).build/**' \
-    ':(exclude,glob)CHANGELOG.md' >"$list"
+    ':(exclude,glob)CHANGELOG.md' \
+    ':(exclude,glob)zstd/**' >"$list"
   while IFS= read -r -d '' file; do
     files+=("$file")
   done < <(scripts <"$list")

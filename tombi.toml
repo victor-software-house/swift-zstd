@@ -2,7 +2,7 @@
 toml-version = "v1.0.0"
 
 [files]
-exclude = [".build/**"]
+exclude = [".build/**", "zstd/**"]
 
 [format.rules]
 indent-width = 2

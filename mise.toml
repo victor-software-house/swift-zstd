@@ -1,7 +1,29 @@
-[tools]
-# Builds the package on Linux (CI). On macOS, Swift comes with Xcode.
-swift = { version = "6.4.3", os = ["linux"] }
+# The latest stable mise is the floor; CI pins the same version.
+min_version = "2026.11.16"
 
+[settings]
+# Every tool comes from the locks, whether a config file, a task or the command
+# line needs it. A tool with no entry fails instead of being looked up.
+locked = true
+lockfile = true
+# The platforms CI and contributors use, from the platforms answer. Without
+# it, mise install fills every tool up to the platforms any tool already
+# records, and rewrites the locks.
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+
+[settings.task]
+# Keep user-global tasks out of repository task listings.
+ls_global = false
+# Require explicit usage specs instead of inferring them from run text.
+disable_spec_from_run_scripts = true
+
+# Every tool this root declares must match mise.lock or mise.<env>.lock.
+[tool_config]
+locked = true
+
+# The one gate CI runs, composed from the pieces this repository keeps.
+# To change one step, define a task of the same name below, such as swift:test,
+# which wins over the conf.d task. A check of the repository's own joins by tag.
 [tasks.check]
-description = "Build the package and run its test, as CI does"
-run = ["swift build", "swift test"]
+description = "Every check this package runs"
+depends = ["swift:build", "swift:test", "check:repo"]
